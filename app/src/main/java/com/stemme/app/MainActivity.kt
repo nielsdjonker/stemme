@@ -21,16 +21,20 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import com.stemme.app.asr.ModelManager
 import com.stemme.app.asr.Transcriber
+import com.stemme.app.ui.SelectableTextView
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var transcriptView: TextView
+    private lateinit var transcriptView: SelectableTextView
     private lateinit var statusView: TextView
     private lateinit var recordButton: FloatingActionButton
     private lateinit var recordRing: View
     private lateinit var scrollView: ScrollView
     private lateinit var languageGroup: MaterialButtonToggleGroup
+    private lateinit var translateBar: View
+    private lateinit var selectedWordText: TextView
+    private lateinit var translateButton: com.google.android.material.button.MaterialButton
 
     private lateinit var modelManager: ModelManager
     private lateinit var translator: com.stemme.app.translate.WordTranslator
@@ -61,6 +65,9 @@ class MainActivity : AppCompatActivity() {
         recordRing = findViewById(R.id.recordRing)
         scrollView = findViewById(R.id.scrollView)
         languageGroup = findViewById(R.id.languageGroup)
+        translateBar = findViewById(R.id.translateBar)
+        selectedWordText = findViewById(R.id.selectedWordText)
+        translateButton = findViewById(R.id.translateButton)
 
         // Android 15 draws edge-to-edge; pad the content below the system bars.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { v, insets ->
@@ -100,6 +107,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupSelectionTranslation()
+
+        translateButton.setOnClickListener {
+            translateSelection(selectedWordText.text.toString())
+        }
+        transcriptView.onSelectionChanged = { start, end ->
+            val text = transcriptView.text
+            if (start in 0..end && end <= text.length && end > start) {
+                val selected = text.subSequence(start, end).toString().trim()
+                if (selected.isNotEmpty()) {
+                    selectedWordText.text = selected
+                    translateBar.visibility = View.VISIBLE
+                } else {
+                    translateBar.visibility = View.GONE
+                }
+            } else {
+                translateBar.visibility = View.GONE
+            }
+        }
 
         if (savedInstanceState == null) {
             showStatus(getString(R.string.status_ready))
@@ -291,13 +316,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSelectionTranslation() {
         transcriptView.customSelectionActionModeCallback = object : ActionMode.Callback {
-            override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+            override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean = true
+
+            override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean {
+                // The platform rebuilds this menu, so add our item every time.
+                menu.removeItem(MENU_TRANSLATE)
                 menu.add(Menu.NONE, MENU_TRANSLATE, 100, getString(R.string.translate))
                     .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
                 return true
             }
-
-            override fun onPrepareActionMode(mode: ActionMode, menu: Menu) = true
 
             override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
                 if (item.itemId == MENU_TRANSLATE) {
