@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Stemme</string>
+
+    <string name="language_norwegian">Norsk</string>
+    <string name="language_english">English</string>
+
+    <string name="transcript_hint">Transcript appears here…</string>
+
+    <string name="action_start">Start transcribing</string>
+    <string name="action_stop">Stop transcribing</string>
+
+    <string name="status_ready">Tap the red button and start speaking</string>
+    <string name="status_listening">Listening…</string>
+    <string name="status_transcribing">Transcribing…</string>
+    <string name="status_loading_model">Loading speech model…</string>
+    <string name="status_downloading">Downloading speech model… %1$d%%</string>
+    <string name="status_model_ready">Speech model ready</string>
+    <string name="status_download_failed">Could not download the speech model. Check your connection and try again.</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_error">Something went wrong</string>
+
+    <string name="permission_denied">Microphone access is needed to transcribe</string>
+
+    <string name="translate">Translate</string>
+    <string name="translation_title">Translation</string>
+    <string name="translate_failed">Translation failed. The language model may need to be downloaded first (requires internet once).</string>
+    <string name="copy">Copy</string>
+
+    <string name="save">Save</string>
+    <string name="clear">Clear</string>
+    <string name="speech_model">Speech model</string>
+    <string name="model_selected">Model: %1$s</string>
+    <string name="clear_confirm">Clear the transcript?</string>
+    <string name="nothing_to_save">There is nothing to save yet</string>
+    <string name="saved">Saved</string>
+    <string name="save_failed">Could not save the document</string>
+</resources>

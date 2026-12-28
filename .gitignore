@@ -1,0 +1,22 @@
+# Gradle / build outputs
+.gradle/
+build/
+app/build/
+.cxx/
+app/.cxx/
+
+# Local machine config
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Built packages
+*.apk
+*.aab
+
+# Misc
+.DS_Store
+captures/
+*.log

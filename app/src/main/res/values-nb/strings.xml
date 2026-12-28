@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Stemme</string>
+
+    <string name="language_norwegian">Norsk</string>
+    <string name="language_english">English</string>
+
+    <string name="transcript_hint">Transkripsjonen vises her…</string>
+
+    <string name="action_start">Start transkribering</string>
+    <string name="action_stop">Stopp transkribering</string>
+
+    <string name="status_ready">Trykk på den røde knappen og begynn å snakke</string>
+    <string name="status_listening">Lytter…</string>
+    <string name="status_transcribing">Transkriberer…</string>
+    <string name="status_loading_model">Laster talemodell…</string>
+    <string name="status_downloading">Laster ned talemodell… %1$d%%</string>
+    <string name="status_model_ready">Talemodellen er klar</string>
+    <string name="status_download_failed">Kunne ikke laste ned talemodellen. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="status_paused">Pause</string>
+    <string name="status_error">Noe gikk galt</string>
+
+    <string name="permission_denied">Mikrofontilgang kreves for å transkribere</string>
+
+    <string name="translate">Oversett</string>
+    <string name="translation_title">Oversettelse</string>
+    <string name="translate_failed">Oversettelsen feilet. Språkmodellen må kanskje lastes ned først (krever internett én gang).</string>
+    <string name="copy">Kopier</string>
+
+    <string name="save">Lagre</string>
+    <string name="clear">Tøm</string>
+    <string name="speech_model">Talemodell</string>
+    <string name="model_selected">Modell: %1$s</string>
+    <string name="clear_confirm">Tømme transkripsjonen?</string>
+    <string name="nothing_to_save">Det er ingenting å lagre ennå</string>
+    <string name="saved">Lagret</string>
+    <string name="save_failed">Kunne ikke lagre dokumentet</string>
+</resources>
