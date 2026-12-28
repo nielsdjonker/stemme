@@ -33,7 +33,11 @@ class ModelManager(private val context: Context) {
             Model("small", "Small · most accurate", "ggml-small.bin", BASE_URL + "ggml-small.bin", 466),
         )
 
-        fun forId(id: String?): Model = MODELS.firstOrNull { it.id == id } ?: MODELS[1]
+        // Measured on a Norwegian test video (WER): small 27.8%, base 42.4%.
+        private const val DEFAULT_MODEL_ID = "small"
+
+        fun forId(id: String?): Model =
+            MODELS.firstOrNull { it.id == id } ?: MODELS.first { it.id == DEFAULT_MODEL_ID }
     }
 
     private val prefs = context.getSharedPreferences("stemme", Context.MODE_PRIVATE)

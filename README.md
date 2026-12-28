@@ -9,8 +9,9 @@ and document export.
 - **Live transcription, fully on-device** using whisper.cpp (multilingual Whisper
   models) compiled with the Android NDK. Audio never leaves the phone.
 - **Selectable speech model** (overflow menu): Tiny (75 MB, fastest),
-  Base (142 MB, balanced, default) and Small (466 MB, most accurate for
-  Norwegian). The model downloads once, then everything is offline.
+  Base (142 MB, balanced) and Small (466 MB, default, most accurate).
+  The model downloads once, then everything is offline. Measured on a
+  Norwegian test video: Small 27.8% WER, Base 42.4% WER.
 - **Language switch** (Norsk / English) with a simple energy-based voice
   activity detector that cuts speech into utterances.
 - **Tap-to-translate**: select any word or sentence in the transcript and pick
